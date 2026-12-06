@@ -13,7 +13,7 @@
     </li>
     @for (item of currentOrder().items; track item) {
         <li>
-        {{foodName(item)}}
+        {{(item)}}
         @if (added.includes(item )) { ✓ }
       </li>
     }
@@ -27,7 +27,7 @@
 <h3>Pot</h3>
 <div [style.background]="brothColor()">
   @for (id of added; track id) {
-    <button (click)="removeFood(id)">{{foodName(id)}}</button>
+    <button (click)="removeFood(id)">{{(id)}}</button>
   }@empty {
     <p>Tap to add food to the pot!</p>
   }
@@ -38,8 +38,13 @@
 @for (b of broths; track b.id) {
   <button (click)="pickBroth(b.id)">{{b.id}}</button>
 }
+<h3>Ingredients</h3>
+@for (food of foods ; track food){
+  <button (click)="addFood(food)">{{food}}</button>
+}
 <p>
-  <button (click)="stirPot()">Stir!</button>
-  <button (click)="servePot()">Serve!</button>
+  <button (click)="stir()">Stir!</button>
+  <button (click)="serve()">Serve!</button>
 </p>
+  }
 </ion-content>

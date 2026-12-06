@@ -1,14 +1,37 @@
-<ion-header [translucent]="true">
-  <app-hinge-nav active="my-pots"></app-hinge-nav>
-  <ion-toolbar>
-    <ion-title>my-pots</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="ion-padding">
+@if (loaded()) {
+  <!--top screen w/ selected pot -->
+  <h1>My Pots</h1>
+  <p>{{potService.pots.length}} saved</p>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">my-pots</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  @if (potService.pots.length == 0) {
+    <p>no saved pots yet!</p>
+  } @else {
+    <h3>{{selectedPot().broth}}</h3>
+      <p>table {{selectedPot().table}} · {{selectedPot().date}}</p>
+      <p>{{selectedPot().items.join(', ')}}</p>
+      <button (click)="toggleFave()" >
+        @if (selectedPot().fave) { ♥ favorited } @else { ♡ favorite }
+      </button>
+    }
+    <p>select a pot to view it:</p>
+
+    <app-hinge-nav active="my-pots"></app-hinge-nav>
+
+    <!--the bottom screen-->
+    <p>
+      <button (click)="setTab(false)">All • {{potService.pots.length}}</button>
+      <button (click)="setTab(true)">Favorites • {{faveCount()}}</button>
+    </p>
+
+    @for (pot of potService.pots; track $index) {
+      @if (!showFaves || pot.fave) {
+        <button (click)="select($index)">
+          {{pot.broth}} pot • table {{pot.table}}
+          @if (pot.fave) { ♥ }
+        </button>
+      }
+    }
+  }
 </ion-content>
+

@@ -2,9 +2,8 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonContent } from '@ionic/angular';
-import { PotService } from '../services/pot.service';
+import { PotService } from '../services/pot';
 import { HingeNavComponent } from '../components/hinge-nav/hinge-nav.component';
-import { truncateSync } from 'fs';
 
 @Component({
   selector: 'app-kitchen',
@@ -45,7 +44,7 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
   constructor(public potService: PotService) {}
   async ngOnInit() {
     await this.potService.load();
-    this.loaded.set(truncateSync);
+    this.loaded.set(true);
   }
 
   currentOrder(){
