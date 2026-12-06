@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Gaegu:wght@400;700&family=DotGothic16&family=Jua&display=swap');
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
@@ -35,3 +36,55 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+// hot pot styling
+
+// picnic background
+ion-content {
+ --background:
+    repeating-linear-gradient(0deg, rgba(247, 144, 179, 0.33) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(90deg, rgba(247, 144, 179, 0.33)  0 12px, transparent 12px 24px),
+    #ffe3ee;
+  --color: #67294a;
+  font-family: 'Gaegu', sans-serif;
+  font-weight: 700;
+}
+
+// game will be "ds sized"
+.page {
+  max-width: 400px;
+  margin: 0 auto;
+}
+// the ds frame
+.screen { 
+  background: #ff8fb5;
+  border: 5px solid #d33773;
+  border-radius: 26px;
+  padding: 8px;
+  box-shadow: 0 5px 0 #b72861;
+}
+
+// inner white border 
+.screen-inner {
+border: 3px solid #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+}
+
+// top screen/grid paper
+.notebook {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#e0f0fd 1px, transparent 1px ),
+    linear-gradient(90deg, #e0f0fd 1px, transparent 1px); 
+  background-size: 16px 16px;
+}
+
+// bottom screen 
+.tablecloth {
+  background-color: #ffffff;
+  background-image: radial-gradient(#ffd0e2 2.5px, transparent 3px);
+  background-size: 16px 16px;
+  font-family: 'Jua', sans-serif;
+  font-weight: 420;
+}
