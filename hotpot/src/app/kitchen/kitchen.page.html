@@ -1,14 +1,45 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-  <ion-title>kitchen</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="ion-padding">
+  @if (loaded()) {
+  <!-- the order/top screen-->
+   <h1>Hot Pot Kitchen</h1>
+   <p>coins: {{potService.coins}} • served: {{potService.served}}</p>
 
-<ion-content [fullscreen]="true">
-  <app-hinge-nav active="kitchen"></app-hinge-nav>
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">kitchen</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<h3>{{currentOrder().line}}</h3>
+  <p>table {{currentOrder().table}} • 4 toppings</p>
+  <ul>
+     <li>
+      {{currentOrder().broth}} broth
+      @if (broth == currentOrder().broth) { ✓ }
+    </li>
+    @for (item of currentOrder().items; track item) {
+        <li>
+        {{foodName(item)}}
+        @if (added.includes(item )) { ✓ }
+      </li>
+    }
+  </ul> 
+<p role="status">{{message}}</p>
+<p>STIR {{stirLevel}}/12</p>
+
+<app-hinge-nav active="kitchen"></app-hinge-nav>
+
+<!-- the bottom screen/cooking screen-->
+<h3>Pot</h3>
+<div [style.background]="brothColor()">
+  @for (id of added; track id) {
+    <button (click)="removeFood(id)">{{foodName(id)}}</button>
+  }@empty {
+    <p>Tap to add food to the pot!</p>
+  }
+</div>
+  <p>tap the food in the pot to take it out!</p>
+
+<h3>Broth</h3>
+@for (b of broths; track b.id) {
+  <button (click)="pickBroth(b.id)">{{b.id}}</button>
+}
+<p>
+  <button (click)="stirPot()">Stir!</button>
+  <button (click)="servePot()">Serve!</button>
+</p>
 </ion-content>
