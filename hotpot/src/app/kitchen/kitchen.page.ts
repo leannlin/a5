@@ -54,13 +54,13 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
   // color of the soup in the pot
   // is grey if there isn't a soup yet
 
-  brothColor():string {
+  brothColor(id:string):string {
     for (var b of this.broths) {
-      if (b.id == this.broth){ 
+      if (b.id == id){ 
         return b.color;
        }
     }
-    return '#edebed';
+    return '#efefef';
   }
 
   pickBroth(id:string) {
@@ -96,6 +96,15 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
       this.stirLevel = this.stirLevel + 1;
     }
    }
+
+  // true/false for the stir bar. with true = filled in
+  stirBars():boolean[]{
+    var bars:boolean[] = [];
+    for (var i = 0; i < 12; i++) {
+      bars.push(i < this.stirLevel);
+      }
+    return bars;
+  }
 
   // true if the pot matches the order
   matchesOrder():boolean {

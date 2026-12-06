@@ -1,61 +1,102 @@
 <ion-content class="ion-padding">
   @if (loaded()) {
   <div class="page">
-  <!-- the order/top screen-->
-   <div class="screen">
+    <!-- top screen with the order  -->
+    <div class="screen">
     <div class="screen-inner notebook">
-   <h1>Hot Pot Kitchen</h1>
-   <p>coins: {{potService.coins}} • served: {{potService.served}}</p>
+      <div class="top-row">
+      <h1 class="title">Hot Pot Kitchen</h1>
+        <span class="coins">{{potService.coins}} coins</span>
+        </div>
 
-<h3>{{currentOrder().line}}</h3>
-  <p>table {{currentOrder().table}} • 4 toppings</p>
-    <ul>
-     <li>
-    {{currentOrder().broth}} broth
-      @if (broth == currentOrder().broth) { ✓ }
-    </li>
-    @for (item of currentOrder().items; track item) {
-        <li>
-        {{(item)}}
-        @if (added.includes(item )) { ✓ }
-      </li>
-    }
-  </ul> 
-<p role="status">{{message}}</p>
-<p>STIR {{stirLevel}}/12</p>
-</div>
-</div>
+      <div class="sticky-note">
+      <p class="order-line">{{currentOrder().line}}</p>
+       <p class="order-table">table {{currentOrder().table}} • 4 toppings</p>
+        </div>
 
 
-<app-hinge-nav active="kitchen"></app-hinge-nav>
+// ordering cards
+      <div class="order-cards">
+      <div class ="polaroid">
+        <span class="broth-dot" [style.background]="brothColor(currentOrder().broth)"></span>
+          <span>{{currentOrder().broth}}</span>
+            @if (broth == currentOrder().broth) { <span class="check">✓</span> }
+          </div>
+          @for(item of currentOrder().items; track item) {
+            <div class="polaroid">
+         <img [src]="'assets/food/' + item + '.png'" [alt]="item">
+        <span>{{item}}</span>
+          @if (added.includes(item)) { <span class="check">✓</span> }
+            </div>
+          }
+        </div>
 
-<!-- the bottom screen/cooking screen-->
- <div class="screen">
-  <div class="screen-inner tablecloth">
-<h3>Pot</h3>
-<div [style.background]="brothColor()">
-  @for (id of added; track id) {
-    <button (click)="removeFood(id)">{{(id)}}</button>
-  }@empty {
-    <p>Tap to add food to the pot!</p>
-  }
-</div>
-  <p>tap the food in the pot to take it out!</p>
+        <p class="message" role="status">{{message}}</p>
 
-<h3>Broth</h3>
-@for (b of broths; track b.id) {
-  <button (click)="pickBroth(b.id)">{{b.id}}</button>
-}
-<h3>Ingredients</h3>
-@for (food of foods ; track food){
-  <button (click)="addFood(food)">{{food}}</button>
-}
-<p>
-  <button (click)="stir()">Stir!</button>
-  <button (click)="serve()">Serve!</button>
-</p>
+      <div class="bottom-row" >
+        <div class="stir-box">
+          <span class="stir-label">STIR</span>
+            <div class="stir-bar">
+              <div class="stir-fill" [style.width.%]="stirLevel / 12 * 100" ></div>
+            </div>
+          </div>
+          <div class="served-box">served <span class="digits">{{potService.served}}</span></div>
+        </div>
+        </div>
+        </div>
+
+    <app-hinge-nav active="kitchen"></app-hinge-nav>
+
+    <!-- bottom screen w/ the pot and the tray -->
+    <div class="screen"> 
+      <div class="screen-inner tablecloth">
+        <div class="cook-row">
+          <div class="pot-side">
+            <div class="pot-frame">
+              <div class="pot">
+                <div class="soup"[style.background]="brothColor(broth)">
+                  @if (added.length == 0) {
+                    <p class="empty">Tap to add food to the pot!</p>
+                  } @else {
+                    <!-- the food turns a little every time you stir -->
+                  <div class="food-layer" [style.transform]="'rotate(' + stirLevel * 30 + 'deg)'">
+                      @for (id of added; track id){ 
+                        <button class="in-pot" (click)="removeFood(id)">
+                          <img [src]="'assets/food/' + id + '.png'"alt="take {{id}} out">
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+                </div>
+                 </div>
+
+            <div class="broths" role="group" aria-label="Choose a broth!"> 
+              @for (b of broths; track b.id) { 
+                <button class="broth" [class.on]="broth ==b.id" [attr.aria-pressed]="broth == b.id" (click)="pickBroth(b.id)">
+                <span class="broth-dot small" [style.background]="b.color"></span>{{b.id}}
+                </button>
+              }
+            </div>
+            <p class="hint">tap the food in the pot to take it out!</p>
+          </div>
+
+        <div class="tray" aria-label="Ingredients">
+          @for (food of foods; track food) { 
+              <button class="tray-item" [class.used]="added.includes(food)" (click)="addFood(food)">
+                <img [src]="'assets/food/' + food + '.png'" alt="">
+                <span>{{food}}</span>
+            </button>
+            }
+          </div>
+        </div>
+
+        <div class="action-buttons">
+        <button class="stir-button" (click)="stir()">Stir!</button>
+        <button class="serve-button" (click)="serve()">Serve!</button>
+        </div>
+        </div>
+       </div>
     </div>
-   </div>
-   </div>
   }
 </ion-content>

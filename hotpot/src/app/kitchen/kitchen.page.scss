@@ -1,0 +1,375 @@
+// top screen
+
+// the title
+.title {
+  margin: 0;
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #F27FA6;
+  text-shadow: 2px 0 #FFFFFF, -2px 0 #FFFFFF, 0 2px #FFFFFF, 0 -2px #FFFFFF, 0 4px 0 #F9C6D6;
+}
+
+.coins {
+  padding: 2px 10px;
+  background: #FFFFFF;
+  border: 2.5px solid #FFD66B;
+  border-radius: 999px;
+  font-family: 'DotGothic16', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+// the order sticky note
+.sticky-note {
+  position: relative;
+  margin: 16px 8px 14px;
+  padding: 14px 12px 10px;
+  background: #FFF6C9;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #EBD98E;
+  transform: rotate(-2deg);
+}
+
+// pushpin for the sticky
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  margin-left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f75d95;
+}
+
+.order-line {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #5b4a2e;
+}
+
+.order-table {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: #89744b;
+}
+
+// the polaroids/orders
+.order-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.polaroid {
+  position: relative;
+  width: 56px;
+  padding: 4px 4px 2px;
+  background: #ffffff;
+  border: 1.5px solid #e6dde3;
+  box-shadow: 0 2px 4px rgba(90, 35, 64, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+// tilts polaroid
+.polaroid:nth-child(odd) {
+  transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(3deg);
+}
+.polaroid img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+// broth color dot
+.broth-dot {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 4px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 4px solid #5b5365;
+}
+.broth-dot.small {
+  width: 10px;
+  height: 10px;
+  margin: 0 3px 0 0;
+  border: 1.5px solid rgba(90, 35, 64, 0.4);
+}
+
+//check when order is done
+.check {
+  position: absolute;
+  right: -6px;
+  bottom: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #5cbd7b;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.message {
+  min-height: 22px;
+  margin: 12px 0;
+  text-align: center;
+  font-size: 18px;
+  color: #e2628d;
+}
+
+.bottom-row {
+  display: flex;
+  gap: 8px;
+}
+.served-box {
+  display: flex;
+  align-items:center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 3px solid #f96199;
+  border-radius: 12px;
+}
+
+.stir-box {
+  flex: 1;
+}
+
+.stir-label {
+  font-family: 'DotGothic16', sans-serif;
+  font-weight: 400;
+  color: #9B5DE5;
+}
+
+.stir-bar {
+  flex: 1;
+  height: 18px;
+  border-radius: 9px;
+  background: #f5f0f3;
+  overflow: hidden;
+}
+
+/* Fills up as you stir */
+.stir-fill {
+  height: 100%;
+  background: #84e2cb;
+  transition: width 0.3s;
+}
+
+.served-box {
+  font-size: 15px;
+  color: #8a4a68;
+}
+
+// number served
+.digits {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #57203e;
+  color: #fee373;
+  font-family: 'DotGothic16', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+}
+
+// bottom screen
+
+//organized by pot on left ingre on right
+.cook-row {
+  display: flex;
+  gap: 8px;
+
+}
+
+.pot-side {
+  flex: 1;
+}
+
+// pot frame
+.pot-frame {
+  padding: 7px;
+  border-radius: 16px;
+  border: 3px solid #f4fcff;
+  background: repeating-conic-gradient(#f7fdff 0 25%, #caeeff 0 50%) 0 0 / 14px 14px;
+}
+
+// the pot itself
+.pot {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 50%;
+
+  background: #2d2934;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 0 #5d5566;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// soup will change color based on broth chosen
+.soup {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  color: #4e1c37;
+}
+// food will turn when the pot is stirred
+.food-layer {
+  width: 110px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+.in-pot {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+}
+.in-pot img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.broths {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.broth {
+  flex: 1;
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  border: 2.5px solid #ffc4da;
+  background: #ffffff;
+  box-shadow: 0 2px 0 #ffc4da;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  color: #57223e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// broth picked
+.broth.on {
+  border-color: #dd3c7a;
+  background: #ffeaf3;
+  box-shadow: 0 2px 0 #dd3c7a;
+}
+
+.hint {
+  margin: 6px 0 0;
+  text-align:center;
+  font-size: 12px;
+  color: #df3f7d;
+}
+
+// the ingredients tray
+.tray {
+  width: 116px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:4px;
+  padding: 5px;
+  border-radius: 18px;
+  background: #ff7fae;
+  border: 3px solid #d63c78;
+  box-shadow: inset 0 0 0 3px #ffc2d8;
+}
+
+.tray-item {
+  height: 50px;
+  padding: 0;
+  border-radius: 12px;
+  border: 2.5px solid #ffe6f0;
+  background: #ffffff;
+  box-shadow: 0 3px 0 #cb3772;
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Jua', sans-serif ;
+  font-size: 10px;
+  color: #8a4a68;
+}
+
+.tray-item img {
+  width: 28px;
+  height: 28px;
+  object-fit:contain;
+}
+
+// if in the pot, make it look used
+.tray-item.used {
+  opacity: 0.4;
+}
+
+// the stir and serve buttons
+.action-buttons {
+  display:flex;
+  gap: 8px;
+  margin-top: 12px;
+
+}
+.stir-button,
+.serve-button{
+  flex: 1;
+  height: 54px;
+  border-radius: 16px;
+  font-family:'Jua', sans-serif;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.stir-button {
+  background: #84e4cc;
+  border: 3px solid #2e7a66;
+  box-shadow: 0 4px 0 #2e7a66;
+  text-shadow: 0 2px 0 #2e7a66;
+}
+
+.serve-button {
+  flex: 1.4;
+  background: #ff649d;
+  border: 3px solid #b82a63;
+  box-shadow: 0 4px 0 #b82a63;
+  text-shadow: 0 2px 0 #b82a63;
+}
