@@ -1,37 +1,70 @@
 <ion-content class="ion-padding">
 @if (loaded()) {
+  <div class="page">
   <!--top screen w/ selected pot -->
-  <h1>My Pots</h1>
-  <p>{{potService.pots.length}} saved</p>
+  <div class="screen">
+    <div class="screen-inner notebook">
+  <div class="top-row">
+    <h1 class="title">My Pots</h1>
+    <span class="count">{{potService.pots.length}} saved</span>
+  </div>
 
   @if (potService.pots.length == 0) {
-    <p>no saved pots yet!</p>
+    <p class="empty-note">no saved pots yet!</p>
   } @else {
-    <h3>{{selectedPot().broth}}</h3>
+    <div class="detail">
+      <div class="big-polaroid">
+        <div class="mini-pot big">
+          <div class="mini-soup" [style.background]="brothColor(selectedPot().broth)">
+            @for (item of selectedPot().items; track item) {
+              <img [src]="'assets/food/' + item + '.png'" [alt]="item">
+            }
+          </div>
+        </div>
+        <h3>{{selectedPot().broth}}</h3>
+      </div>
+
+      <div class="sticky-note">
       <p>table {{selectedPot().table}} · {{selectedPot().date}}</p>
       <p>{{selectedPot().items.join(', ')}}</p>
-      <button (click)="toggleFave()" >
+      <button class="heart" [attr.aria-pressed]="selectedPot().fave == true" (click)="toggleFave()" >
         @if (selectedPot().fave) { ♥ favorited } @else { ♡ favorite }
       </button>
-    }
-    <p>select a pot to view it:</p>
-
+      </div>
+    </div>
+  }
     <app-hinge-nav active="my-pots"></app-hinge-nav>
+    </div>
+    </div>
 
     <!--the bottom screen-->
-    <p>
-      <button (click)="setTab(false)">All • {{potService.pots.length}}</button>
-      <button (click)="setTab(true)">Favorites • {{faveCount()}}</button>
-    </p>
+  <div class="screen">
+    <div class="screen-inner tablecloth">
+    <div class="tabs">
+      <button class="tab" [class.on]="!showFaves" (click)="setTab(false)">All • {{potService.pots.length}}</button>
+      <button class="tab" [class.on]="showFaves" (click)="setTab(true)">Favorites • {{faveCount()}}</button>
+    </div>
+    <p class="hint">select a pot to view it:</p>
 
+    <div class="pot-grid">
     @for (pot of potService.pots; track $index) {
       @if (!showFaves || pot.fave) {
-        <button (click)="select($index)">
-          {{pot.broth}} pot • table {{pot.table}}
-          @if (pot.fave) { ♥ }
+        <button class="pot-card" [class.on]="$index == selected" (click)="select($index)">
+          <div class="mini-pot">
+            <div class="mini-soup" [style.background]="brothColor(pot.broth)">
+              @for (item of pot.items; track item) {
+                <img [src]="'assets/food/' + item + '.png'" alt="">
+              }
+            </div>
+          </div>
+          <span>{{pot.broth}} pot @if (pot.fave) { ♥ }</span>
+          <span class="small">table {{pot.table}}</span>
         </button>
       }
     }
+    </div>
+    </div>
+  </div>
+  </div>
   }
 </ion-content>
-

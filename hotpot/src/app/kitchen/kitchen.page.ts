@@ -27,6 +27,12 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
     { broth: 'spicy', items: ['prawn', 'corn', 'tofu', 'shiitake'], line: 'Spicy hot pot please!', table: 3 },
     { broth: 'tomato', items: ['beef', 'potato', 'egg', 'noodles'], line: 'I want.. a tomato hot pot...', table: 2 },
     { broth: 'bone', items: ['fish ball', 'bok choy', 'tofu', 'egg'], line: 'I want bone broth for collagen!', table: 1 },
+    { broth: 'spicy', items: ['beef', 'fish ball', 'potato', 'noodles'], line: 'Make it extra spicy pls!!', table: 4 },
+    { broth: 'tomato', items: ['prawn', 'tofu', 'corn', 'bok choy'], line: 'Tomato hot pot with shrimp please.', table: 6 },
+    { broth: 'bone', items: ['beef', 'shiitake', 'potato', 'noodles'], line: 'Something warm for a cold day...', table: 8 },
+    { broth: 'shroom', items: ['tofu', 'egg', 'fish ball', 'potato'], line: 'Mushroom broth, no beef please!', table: 7 },
+    { broth: 'spicy', items: ['tofu', 'bok choy', 'egg', 'shiitake'], line: 'Spicy but healthy hehe', table: 1 },
+    { broth: 'bone', items: ['prawn', 'corn', 'potato', 'egg'], line: 'Bone broth and shrimp, my fav!', table: 3 },
     { broth: 'shroom', items: ['shiitake', 'bok choy', 'corn', 'noodles'], line: 'Mushroom hot pot for me!', table: 5 }
   ];
   orderIndex:number = 0;
@@ -97,14 +103,6 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
     }
    }
 
-  // true/false for the stir bar. with true = filled in
-  stirBars():boolean[]{
-    var bars:boolean[] = [];
-    for (var i = 0; i < 12; i++) {
-      bars.push(i < this.stirLevel);
-      }
-    return bars;
-  }
 
   // true if the pot matches the order
   matchesOrder():boolean {
@@ -139,21 +137,25 @@ foods = ['prawn', 'tofu', 'shiitake', 'corn','potato', 'bok choy', 'fish ball', 
       return;
     }
 
-    this.potService.coins = this.potService.coins + 20;
     this.potService.served = this.potService.served + 1;
     // used to save to my pots page
     this.potService.pots.push({
       broth: this.broth,
       items: this.added,
     table: this.currentOrder().table,
-    date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric' })
+    date: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric' }),
+    fave: false
     });
     this.potService.save();
 
-    this.message = 'Great!! +20 coins';
+    this.message = 'Great!! Order up!';
 
-// removes old pot and moves to next order
-    this.orderIndex = (this.orderIndex + 1) % this.orders.length ;
+// pick a random order for the next customer
+    var next = this.orderIndex;
+    while (next == this.orderIndex) {
+      next = Math.floor(Math.random() * this.orders.length);
+    }
+    this.orderIndex = next;
     this.broth = ''; 
     this.added = [];
     this.stirLevel = 0;

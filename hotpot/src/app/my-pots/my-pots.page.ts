@@ -17,6 +17,13 @@ export class MyPotsPage implements OnInit {
   showFaves:boolean = false;
   // which pot is put on the top screen
   selected:number = 0;
+ broths = [
+    { id: 'spicy' , color: '#ff4a2e' },
+    { id: 'tomato', color: '#f89b70' },
+    { id: 'bone', color: '#f5e8ce' },
+    { id: 'shroom', color: '#c49a6f' }
+
+  ];
   constructor(public potService: PotService) {}
 
  async ngOnInit() {
@@ -48,5 +55,13 @@ export class MyPotsPage implements OnInit {
     var pot = this.selectedPot();
     pot.fave = !pot.fave;
     this.potService.save();
+  }
+  brothColor(id:string):string {
+    for (var b of this.broths) {
+      if (b.id == id) {
+        return b.color;
+      }
+    }
+    return '#eeeeee';
   }
 }
