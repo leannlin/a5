@@ -104,6 +104,13 @@
 
 .stir-box {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 3px solid #fa6b9f;
+  border-radius: 12px;
 }
 
 .stir-label {

@@ -13,8 +13,7 @@
        <p class="order-table">table {{currentOrder().table}} • 4 toppings</p>
         </div>
 
-
-// ordering cards
+<!-- order cards -->
       <div class="order-cards">
       <div class ="polaroid">
         <span class="broth-dot" [style.background]="brothColor(currentOrder().broth)"></span>
@@ -53,7 +52,7 @@
           <div class="pot-side">
             <div class="pot-frame">
               <div class="pot">
-                <div class="soup"[style.background]="brothColor(broth)">
+                <div class="soup" [style.background]="brothColor(broth)">
                   @if (added.length == 0) {
                     <p class="empty">Tap to add food to the pot!</p>
                   } @else {
@@ -61,7 +60,7 @@
                   <div class="food-layer" [style.transform]="'rotate(' + stirLevel * 30 + 'deg)'">
                       @for (id of added; track id){ 
                         <button class="in-pot" (click)="removeFood(id)">
-                          <img [src]="'assets/food/' + id + '.png'"alt="take {{id}} out">
+                          <img [src]="'assets/food/' + id + '.png'" alt="take {{id}} out">
                         </button>
                       }
                     </div>
